@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harshit Gill — Machine Learning</title>
+<meta name="description" content="Harshit Gill — B.Tech AIML student at The NorthCap University building and deploying machine learning systems end to end.">
+<meta property="og:title" content="Harshit Gill — Machine Learning">
+<meta property="og:description" content="Three deployed ML projects: fraud detection, price prediction and a CNN with Grad-CAM.">
+<meta property="og:image" content="https://harshit-gill.github.io/portfolio/assets/mplads.png">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090d'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%235eead4'%3EHG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07090d;
+    --surface: #0d1117;
+    --surface-2: #131922;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --text: #e9edf2;
+    --muted: #8b95a5;
+    --accent: #5eead4;
+    --accent-2: #a78bfa;
+    --accent-soft: rgba(94, 234, 212, 0.12);
+    --radius: 18px;
+    --max: 1160px;
+    --display: 'Space Grotesk', system-ui, sans-serif;
+    --body: 'Inter', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  #net { contain: strict; }
+  body { background: var(--bg); color: var(--text); font-family: var(--body); line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: var(--accent); color: var(--bg); }
+  .wrap { width: min(var(--max), 100% - 32px); margin-inline: auto; }
+
+  /* ---------- nav ---------- */
+  .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  .nav.scrolled { background: rgba(7, 9, 13, 0.94); border-color: var(--line); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .02em; display: flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--bg); font-size: 14px; }
+  .nav-links { display: flex; gap: 6px; align-items: center; }
+  .nav-links a { font-size: 14px; color: var(--muted); padding: 8px 14px; border-radius: 999px; transition: color .2s, background .2s; }
+  .nav-links a:hover { color: var(--text); background: var(--line); }
+  .nav-links a.cta { color: var(--bg); background: var(--accent); font-weight: 600; }
+  .nav-links a.cta:hover { background: #8ff3e1; }
+  .menu-btn { display: none; background: none; border: 1px solid var(--line-strong); color: var(--text); border-radius: 10px; width: 42px; height: 42px; cursor: pointer; font-size: 18px; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; }
+  #net { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 70% 60% at 30% 45%, transparent 0%, rgba(7,9,13,.55) 60%, var(--bg) 100%); }
+  .hero-content { position: relative; z-index: 2; padding: 120px 0 80px; }
+  .status { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--muted);
+    border: 1px solid var(--line-strong); border-radius: 999px; padding: 7px 14px; background: rgba(13,17,23,.85); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(94,234,212,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(94,234,212,0); } 100% { box-shadow: 0 0 0 0 rgba(94,234,212,0); } }
+  .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(3.8rem, 11vw, 9.5rem); line-height: .92; letter-spacing: -0.045em; margin: 28px 0 24px; }
+  .hero h1 .grad { background: linear-gradient(100deg, var(--text) 10%, var(--accent) 55%, var(--accent-2) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--muted); max-width: 600px; }
+  .hero p.lead strong { color: var(--text); font-weight: 500; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .btn { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; padding: 13px 22px; border-radius: 12px; border: 1px solid var(--line-strong); transition: transform .2s, background .2s, border-color .2s; }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .btn.primary:hover { background: #8ff3e1; }
+  .btn svg { width: 18px; height: 18px; }
+  .scroll-cue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 2; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .2em; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .scroll-cue span { width: 1px; height: 38px; background: linear-gradient(var(--accent), transparent); animation: drip 2.2s infinite; transform-origin: top; }
+  @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+  /* ---------- stats ---------- */
+  .stats { border-block: 1px solid var(--line); background: var(--surface); }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 30px 24px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: none; }
+  .stat .num { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.02em; }
+  .stat .num em { font-style: normal; color: var(--accent); }
+  .stat .lbl { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+
+  /* ---------- sections ---------- */
+  section.block { padding: clamp(80px, 12vw, 140px) 0; }
+  .eyebrow { font-family: var(--mono); font-size: 12.5px; color: var(--accent); letter-spacing: .14em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+  .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
+  h2.title { font-family: var(--display); font-weight: 600; font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -0.03em; line-height: 1.05; margin: 18px 0 18px; }
+  .sub { color: var(--muted); max-width: 620px; font-size: 1.05rem; }
+
+  /* ---------- work ---------- */
+  .projects { display: flex; flex-direction: column; gap: 28px; margin-top: 56px; }
+  .project { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; transition: border-color .3s, transform .3s; }
+  .project:hover { border-color: var(--line-strong); }
+  .project:nth-child(even) { grid-template-columns: 1fr 1.15fr; }
+  .project:nth-child(even) .shot { order: 2; }
+  .shot { position: relative; background: radial-gradient(circle at 30% 20%, rgba(167,139,250,.18), transparent 60%), radial-gradient(circle at 80% 90%, rgba(94,234,212,.14), transparent 55%), var(--surface-2); padding: 34px; display: flex; align-items: center; }
+  .browser { width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); transition: transform .5s cubic-bezier(.2,.8,.2,1); background: #0b0e13; }
+  .project:hover .browser { transform: translateY(-6px) scale(1.015); }
+  .browser-bar { display: flex; gap: 6px; padding: 10px 12px; background: #161c25; border-bottom: 1px solid var(--line); }
+  .browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: #2b3441; }
+  .browser img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .info { padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; }
+  .p-num { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  .p-num b { color: var(--accent); font-weight: 500; }
+  .info h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.02em; line-height: 1.15; margin: 10px 0 12px; }
+  .info p { color: var(--muted); font-size: 15.5px; }
+  .fix { margin: 22px 0; padding: 16px 18px; border-radius: 14px; background: var(--accent-soft); border: 1px solid rgba(94,234,212,.22); }
+  .fix .k { font-family: var(--mono); font-size: 11.5px; color: var(--accent); letter-spacing: .12em; text-transform: uppercase; }
+  .fix .metric { font-family: var(--display); font-weight: 600; font-size: 1.45rem; margin: 4px 0 4px; letter-spacing: -0.01em; }
+  .fix .metric .from { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .fix .metric .arrow { color: var(--accent); margin: 0 8px; }
+  .fix p { font-size: 14px; color: #b9c3cf; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .tag { font-family: var(--mono); font-size: 12px; color: #c3cbd6; padding: 5px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); }
+  .links { display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap; }
+  .links a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line-strong); transition: border-color .2s, background .2s; }
+  .links a:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .links a.live { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .links a.live:hover { background: var(--accent); border-color: var(--accent); }
+  .links svg { width: 16px; height: 16px; }
+
+  /* ---------- about ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+  .about-text p { color: #c4ccd7; font-size: 1.08rem; margin-bottom: 18px; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .facts { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .fact { display: flex; justify-content: space-between; gap: 16px; padding: 18px 22px; border-top: 1px solid var(--line); font-size: 15px; }
+  .fact:first-child { border-top: none; }
+  .fact span:first-child { color: var(--muted); font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; padding-top: 2px; }
+  .fact span:last-child { text-align: right; }
+
+  /* ---------- skills ---------- */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 56px; }
+  .skill-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; transition: border-color .3s, transform .3s; }
+  .skill-card:hover { border-color: rgba(94,234,212,.35); transform: translateY(-3px); }
+  .skill-card .icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 18px; }
+  .skill-card .icon svg { width: 22px; height: 22px; }
+  .skill-card h4 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { font-size: 13px; color: #c8d0da; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-strong); }
+
+  /* ---------- journey ---------- */
+  .timeline { margin-top: 56px; position: relative; padding-left: 34px; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(var(--accent), var(--accent-2), transparent); }
+  .t-item { position: relative; padding: 0 0 40px; }
+  .t-item:last-child { padding-bottom: 0; }
+  .t-item::before { content: ''; position: absolute; left: -34px; top: 7px; width: 15px; height: 15px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .t-item.highlight::before { background: var(--accent); box-shadow: 0 0 18px rgba(94,234,212,.6); }
+  .t-date { font-family: var(--mono); font-size: 12.5px; color: var(--accent); }
+  .t-item h4 { font-family: var(--display); font-weight: 600; font-size: 1.25rem; margin: 4px 0 4px; }
+  .t-item p { color: var(--muted); font-size: 15px; }
+
+  /* ---------- contact ---------- */
+  .contact { text-align: center; position: relative; overflow: hidden; border-top: 1px solid var(--line); }
+  .contact::before { content: ''; position: absolute; width: 700px; height: 700px; left: 50%; top: 60%; transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(94,234,212,.14), rgba(167,139,250,.08) 40%, transparent 70%); pointer-events: none; }
+  .contact .wrap { position: relative; }
+  .contact h2 { font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 8vw, 6rem); letter-spacing: -0.04em; line-height: 1; margin: 20px 0 22px; }
+  .contact .eyebrow { justify-content: center; }
+  .contact .eyebrow::before { display: none; }
+  .mail { display: inline-block; font-family: var(--display); font-size: clamp(1.1rem, 3vw, 1.7rem); border-bottom: 1px solid var(--line-strong); padding-bottom: 4px; margin: 10px 0 36px; transition: color .2s, border-color .2s; word-break: break-all; }
+  .mail:hover { color: var(--accent); border-color: var(--accent); }
+  .socials { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 13.5px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease-out, transform .55s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .dot, .scroll-cue span { animation: none; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    .project, .project:nth-child(even) { grid-template-columns: 1fr; }
+    .project:nth-child(even) .shot { order: 0; }
+    .about-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(3) { border-left: none; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 680px) {
+    .menu-btn { display: block; }
+    .nav-links { position: absolute; top: 68px; left: 16px; right: 16px; flex-direction: column; align-items: stretch; gap: 4px; padding: 10px;
+      background: rgba(13,17,23,.97); border: 1px solid var(--line-strong); border-radius: 16px; display: none; }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 12px 14px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .shot { padding: 18px; }
+    .stat { padding: 22px 16px; }
+    .scroll-cue { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Icons used across the page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1Zm6 0a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8 8-4 4 4 4m8-8 4 4-4 4m-6 3 4-14"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2m-1-4 4 4m-6.5-1.5L9 11c2-5 6-8 12-8 0 6-3 10-8 12l-4.5 4.5M15 9h.01"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+</svg>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo"><span class="logo-mark">HG</span> Harshit Gill</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact" class="cta">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap hero-content">
+    <div class="status"><span class="dot"></span> Open to ML internships &middot; Gurugram, India</div>
+    <h1>Harshit<br><span class="grad">Gill.</span></h1>
+    <p class="lead">I build <strong>machine learning systems end to end</strong>: finding the flaw in the data, fixing the model, and shipping it as a live API. B.Tech AIML at The NorthCap University.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="Harshit_Gill_Resume.pdf" download><svg><use href="#i-download"/></svg> Download resume</a>
+      <a class="btn" href="#work">View my work</a>
+      <a class="btn" href="https://github.com/Harshit-Gill" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg> GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/harshit-gill/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg> LinkedIn</a>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL<span></span></div>
+</header>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat reveal"><div class="num"><em>3</em> live</div><div class="lbl">deployed ML projects</div></div>
+    <div class="stat reveal"><div class="num">0.50 <em>&rarr;</em> 0.81</div><div class="lbl">R&sup2; after fixing a data flaw</div></div>
+    <div class="stat reveal"><div class="num">20% <em>&rarr;</em> 47%</div><div class="lbl">fraud-flag precision</div></div>
+    <div class="stat reveal"><div class="num"><em>SIH</em> &#10003;</div><div class="lbl">cleared internal round</div></div>
+  </div>
+</div>
+
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="eyebrow reveal">Selected work</div>
+    <h2 class="title reveal">Projects that are live,<br>measured and debugged.</h2>
+    <p class="sub reveal">Each project is deployed, evaluated on held-out data, and has one fix I can explain in detail.</p>
+
+    <div class="projects">
+      <!-- MPLADS -->
+      <article class="project reveal">
+        <a class="shot" href="https://harshit-gill.github.io/mplads-fraud-api/" target="_blank" rel="noopener" aria-label="Open MPLADS dashboard">
+          <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div>
+            <img src="assets/mplads.webp" width="960" height="600" decoding="async" alt="MPLADS fraud detection dashboard with a risk scoring form" loading="eager"></div>
+        </a>
+        <div class="info">
+          <div class="p-num"><b>01</b> &middot; Anomaly detection &middot; Smart India Hackathon</div>
+          <h3>MPLADS Fraud &amp; Anomaly Detection</h3>
+          <p>Flags irregular spending in the MP Local Area Development Scheme. It combines 4 audit rules with an Isolation Forest, and no fraud labels were used to build it. Each work gets an explainable 0–100 risk score.</p>
+          <div class="fix">
+            <div class="k">The fix</div>
+            <div class="metric"><span class="from">20%</span><span class="arrow">&rarr;</span>47% precision</div>
+            <p>A round-number-invoice rule was flagging honest bills more often than fraudulent ones. Demoting it to a weak signal cut flagged works from 46% to 13%.</p>
+          </div>
+          <div class="tags"><span class="tag">Isolation Forest</span><span class="tag">scikit-learn</span><span class="tag">FastAPI</span><span class="tag">Render</span></div>
+          <div class="links">
+            <a class="live" href="https://harshit-gill.github.io/mplads-fraud-api/" target="_blank" rel="noopener">Live dashboard <svg><use href="#i-arrow"/></svg></a>
+            <a href="https://github.com/Harshit-Gill/mplads-fraud-api" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> Code</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- House price -->
+      <article class="project reveal">
+        <a class="shot" href="https://harshit-gill.github.io/website/" target="_blank" rel="noopener" aria-label="Open Bengaluru house price predictor">
+          <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div>
+            <img src="assets/house.webp" width="960" height="600" decoding="async" alt="Bengaluru house price predictor with live estimate form" loading="eager"></div>
+        </a>
+        <div class="info">
+          <div class="p-num"><b>02</b> &middot; Regression</div>
+          <h3>Bengaluru House Price Predictor</h3>
+          <p>A gradient boosting model that predicts prices across 28 localities, served as one scikit-learn pipeline through a FastAPI API, with a dashboard of model metrics.</p>
+          <div class="fix">
+            <div class="k">The fix</div>
+            <div class="metric"><span class="from">R&sup2; 0.50</span><span class="arrow">&rarr;</span>0.81</div>
+            <p>Locality was encoded by how many listings an area had, not how expensive it was, so the model priced Whitefield above Koramangala. Re-encoding it cut error by 56% against the baseline.</p>
+          </div>
+          <div class="tags"><span class="tag">Gradient Boosting</span><span class="tag">Cross-validation</span><span class="tag">FastAPI</span><span class="tag">GitHub Pages</span></div>
+          <div class="links">
+            <a class="live" href="https://harshit-gill.github.io/website/" target="_blank" rel="noopener">Live site <svg><use href="#i-arrow"/></svg></a>
+            <a href="https://github.com/Harshit-Gill/bangalore_house_price_predict_project" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> Code</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tomato -->
+      <article class="project reveal">
+        <a class="shot" href="https://gill-tomato-leaf-disease.streamlit.app" target="_blank" rel="noopener" aria-label="Open tomato leaf disease classifier">
+          <div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div>
+            <img src="assets/tomato.webp" width="960" height="503" decoding="async" alt="Tomato leaf disease classifier showing a prediction and Grad-CAM heatmap" loading="eager"></div>
+        </a>
+        <div class="info">
+          <div class="p-num"><b>03</b> &middot; Computer vision</div>
+          <h3>Tomato Leaf Disease Classifier</h3>
+          <p>A 95K-parameter CNN built from scratch in PyTorch that classifies 10 tomato leaf conditions. Grad-CAM heatmaps show where the model is looking for each prediction.</p>
+          <div class="fix">
+            <div class="k">The result</div>
+            <div class="metric">96.0% test accuracy</div>
+            <p>Macro F1 0.955 on 1,602 held-out images, from a 390 KB model that runs on a CPU. Grad-CAM showed that errors came from attention drifting to the background.</p>
+          </div>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">CNN</span><span class="tag">Grad-CAM</span><span class="tag">Streamlit</span></div>
+          <div class="links">
+            <a class="live" href="https://gill-tomato-leaf-disease.streamlit.app" target="_blank" rel="noopener">Live demo <svg><use href="#i-arrow"/></svg></a>
+            <a href="https://github.com/Harshit-Gill/plant-disease-cnn" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> Code</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about" style="padding-top: 0;">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <div class="eyebrow reveal">About</div>
+      <h2 class="title reveal">I care about why a model is wrong.</h2>
+      <p class="reveal">I'm a <strong>2nd-year B.Tech student in Artificial Intelligence &amp; Machine Learning</strong> at The NorthCap University, Gurugram.</p>
+      <p class="reveal">Getting a model to train is the easy part. What I enjoy is the detective work after that: checking what the model actually learned, finding the feature or rule that's quietly hurting it, and proving the fix on held-out data. Then I ship it, so anyone can try it in a browser.</p>
+      <p class="reveal">Right now I'm going deeper into deep learning and looking for an <strong>ML internship</strong> where I can work on real data.</p>
+    </div>
+    <div class="facts reveal">
+      <div class="fact"><span>Studying</span><span>B.Tech AIML, NCU<br>2025 – 2029</span></div>
+      <div class="fact"><span>Based in</span><span>Gurugram, India</span></div>
+      <div class="fact"><span>Focus</span><span>Applied ML &amp; deployment</span></div>
+      <div class="fact"><span>Learning</span><span>Deep learning, MLOps</span></div>
+      <div class="fact"><span>Looking for</span><span>ML internships</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="eyebrow reveal">Skills</div>
+    <h2 class="title reveal">Tools I've shipped with.</h2>
+    <p class="sub reveal">Every skill below is used in at least one of the projects above.</p>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="icon"><svg><use href="#i-brain"/></svg></div>
+        <h4>Machine Learning</h4>
+        <div class="chips"><span class="chip">scikit-learn</span><span class="chip">Linear &amp; logistic regression</span><span class="chip">KNN</span><span class="chip">Random forest</span><span class="chip">Gradient boosting</span><span class="chip">Isolation Forest</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="icon"><svg><use href="#i-target"/></svg></div>
+        <h4>ML Practice</h4>
+        <div class="chips"><span class="chip">Feature engineering</span><span class="chip">Target &amp; one-hot encoding</span><span class="chip">Cross-validation</span><span class="chip">Hyperparameter tuning</span><span class="chip">Precision / recall / F1</span><span class="chip">RMSE / R&sup2;</span><span class="chip">Data leakage</span><span class="chip">Pipelines</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="icon"><svg><use href="#i-layers"/></svg></div>
+        <h4>Deep Learning</h4>
+        <div class="chips"><span class="chip">PyTorch</span><span class="chip">torchvision</span><span class="chip">CNNs</span><span class="chip">Data augmentation</span><span class="chip">Grad-CAM</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="icon"><svg><use href="#i-chart"/></svg></div>
+        <h4>Data &amp; Visualization</h4>
+        <div class="chips"><span class="chip">NumPy</span><span class="chip">pandas</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Plotly</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="icon"><svg><use href="#i-rocket"/></svg></div>
+        <h4>Deployment</h4>
+        <div class="chips"><span class="chip">FastAPI</span><span class="chip">REST APIs</span><span class="chip">Streamlit</span><span class="chip">Render</span><span class="chip">GitHub Pages</span><span class="chip">Git</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="icon"><svg><use href="#i-code"/></svg></div>
+        <h4>Languages</h4>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C</span><span class="chip">C++</span><span class="chip">HTML / CSS / JS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="journey" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="eyebrow reveal">Journey</div>
+    <h2 class="title reveal">Education &amp; milestones.</h2>
+    <div class="timeline">
+      <div class="t-item highlight reveal">
+        <div class="t-date">2026</div>
+        <h4>Smart India Hackathon: cleared the internal round</h4>
+        <p>Built an MPLADS fraud detection solution for problem statement SIH26102 (MoSPI).</p>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-date">2025 – 2029 (expected)</div>
+        <h4>B.Tech, Artificial Intelligence &amp; Machine Learning</h4>
+        <p>The NorthCap University, Gurugram &middot; CGPA 7.14</p>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-date">2025</div>
+        <h4>Class XII</h4>
+        <p>MR Bharti Model Sr Sec School, Mundka, Delhi &middot; 75.6%</p>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-date">2023</div>
+        <h4>Class X</h4>
+        <p>CCA School, Sector 4, Gurugram &middot; 90.8%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow reveal">Contact</div>
+    <h2 class="reveal">Let's build<br>something.</h2>
+    <a class="mail reveal" href="mailto:gillharshit710@gmail.com">gillharshit710@gmail.com</a>
+    <div class="socials reveal">
+      <a class="btn primary" href="mailto:gillharshit710@gmail.com"><svg><use href="#i-mail"/></svg> Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/harshit-gill/" target="_blank" rel="noopener"><svg><use href="#i-linkedin"/></svg> LinkedIn</a>
+      <a class="btn" href="https://github.com/Harshit-Gill" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> GitHub</a>
+      <a class="btn" href="Harshit_Gill_Resume.pdf" download><svg><use href="#i-download"/></svg> Resume</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> Harshit Gill</span>
+    <span>Built from scratch with HTML, CSS &amp; a little canvas.</span>
+  </div>
+</footer>
+
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+// ---------- smooth scrolling (skipped for reduced-motion users) ----------
+let lenis = null;
+if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  lenis = new Lenis({ duration: 1.2, touchMultiplier: 2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+  const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    lenis.scrollTo(target, { offset: a.getAttribute('href') === '#top' ? 0 : -70 });
+  }));
+}
+
+// ---------- nav ----------
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}));
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// ---------- scroll reveal ----------
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); }
+  });
+}, { threshold: 0, rootMargin: '0px 0px 12% 0px' });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 3) * 50 + 'ms';
+  revealObserver.observe(el);
+});
+
+// ---------- hero: neural network canvas ----------
+// Performance notes: lines are batched into a few alpha buckets (a handful of
+// draw calls per frame instead of thousands), resolution is capped at 1.5x,
+// and the animation stops whenever the hero is off screen.
+(() => {
+  const canvas = document.getElementById('net');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mouse = { x: -9999, y: -9999 };
+  const LINK = 140, LINK2 = LINK * LINK, MOUSE = 210, MOUSE2 = MOUSE * MOUSE;
+  const BUCKETS = 4;
+  let nodes = [], w = 0, h = 0, running = true, raf = null, lastW = 0;
+
+  function makeNodes() {
+    const count = Math.round(Math.min(80, Math.max(30, (w * h) / 17000)));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.6 + 0.8, violet: Math.random() < 0.3,
+    }));
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Phones fire resize when the address bar hides during scroll; only
+    // rebuild the network when the width really changes.
+    if (Math.abs(w - lastW) > 40 || !nodes.length) { makeNodes(); lastW = w; }
+    else nodes.forEach(n => { n.y = Math.min(n.y, h); });
+  }
+
+  const linePaths = Array.from({ length: BUCKETS }, () => []);
+
+  function step() {
+    if (!reduceMotion) {
+      for (const n of nodes) {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+        const dx = mouse.x - n.x, dy = mouse.y - n.y, d2 = dx * dx + dy * dy;
+        if (d2 < 40000 && d2 > 1) { const d = Math.sqrt(d2); n.x += dx / d * 0.35; n.y += dy / d * 0.35; }
+      }
+    }
+    ctx.clearRect(0, 0, w, h);
+
+    for (const p of linePaths) p.length = 0;
+    const mouseLines = [];
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+        if (d2 < LINK2) {
+          const k = Math.min(BUCKETS - 1, ((1 - Math.sqrt(d2) / LINK) * BUCKETS) | 0);
+          linePaths[k].push(a.x, a.y, b.x, b.y);
+        }
+      }
+      const mx = a.x - mouse.x, my = a.y - mouse.y;
+      if (mx * mx + my * my < MOUSE2) mouseLines.push(a.x, a.y);
+    }
+
+    ctx.lineWidth = 1;
+    for (let k = 0; k < BUCKETS; k++) {
+      const p = linePaths[k];
+      if (!p.length) continue;
+      ctx.strokeStyle = `rgba(94, 234, 212, ${((k + 0.5) / BUCKETS) * 0.3})`;
+      ctx.beginPath();
+      for (let i = 0; i < p.length; i += 4) { ctx.moveTo(p[i], p[i + 1]); ctx.lineTo(p[i + 2], p[i + 3]); }
+      ctx.stroke();
+    }
+    if (mouseLines.length) {
+      ctx.strokeStyle = 'rgba(167, 139, 250, 0.32)';
+      ctx.beginPath();
+      for (let i = 0; i < mouseLines.length; i += 2) { ctx.moveTo(mouseLines[i], mouseLines[i + 1]); ctx.lineTo(mouse.x, mouse.y); }
+      ctx.stroke();
+    }
+
+    for (const violet of [false, true]) {
+      ctx.fillStyle = violet ? 'rgba(167, 139, 250, 0.9)' : 'rgba(94, 234, 212, 0.9)';
+      ctx.beginPath();
+      for (const n of nodes) if (n.violet === violet) { ctx.moveTo(n.x + n.r, n.y); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); }
+      ctx.fill();
+    }
+
+    if (running && !reduceMotion) raf = requestAnimationFrame(step);
+  }
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { resize(); if (reduceMotion) step(); }, 150);
+  });
+
+  const hero = canvas.parentElement;
+  // The hero sits at the top of the page, so page coordinates = canvas coordinates.
+  hero.addEventListener('pointermove', e => { mouse.x = e.pageX; mouse.y = e.pageY; }, { passive: true });
+  hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+
+  new IntersectionObserver(([entry]) => {
+    running = entry.isIntersecting;
+    cancelAnimationFrame(raf);
+    if (running && !reduceMotion) raf = requestAnimationFrame(step);
+  }).observe(hero);
+
+  resize();
+  step();
+})();
+</script>
+</body>
+</html>

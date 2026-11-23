@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Harshit Gill — Resume</title>
+<!-- Source for Harshit_Gill_Resume.pdf. Regenerate the PDF with Chrome "Print to PDF" (A4, no headers/footers). -->
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; color: #1b1f24; font-size: 9.6pt; line-height: 1.38; background: #fff; }
+  .page { width: 210mm; min-height: 297mm; padding: 13mm 15mm 11mm; }
+  a { color: inherit; text-decoration: none; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f766e; padding-bottom: 7px; }
+  h1 { font-size: 23pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .role { color: #0f766e; font-weight: 600; font-size: 10.2pt; margin-top: 5px; }
+  .contact { text-align: right; font-size: 8.9pt; line-height: 1.55; color: #3a424d; }
+  .contact a { color: #0f766e; }
+  h2 { font-size: 10.2pt; text-transform: uppercase; letter-spacing: .09em; color: #0f766e; margin: 11px 0 5px; padding-bottom: 2px; border-bottom: 1px solid #d5dbe1; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .row .right { color: #4b5563; white-space: nowrap; }
+  .edu { margin-bottom: 3px; }
+  .edu b { font-weight: 600; }
+  .muted { color: #4b5563; }
+  .skills { display: grid; grid-template-columns: 142px 1fr; column-gap: 8px; row-gap: 2.5px; }
+  .skills dt { font-weight: 600; }
+  .project { margin-bottom: 7px; }
+  .project:last-child { margin-bottom: 0; }
+  .p-title { font-weight: 700; }
+  .p-stack { color: #4b5563; font-weight: 400; }
+  .p-links { white-space: nowrap; }
+  .p-links a { color: #0f766e; font-weight: 600; }
+  ul { padding-left: 14px; margin-top: 2px; }
+  li { margin-bottom: 1.5px; }
+  li::marker { color: #0f766e; }
+  b.num { font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>Harshit Gill</h1>
+      <div class="role">B.Tech, Artificial Intelligence &amp; Machine Learning</div>
+    </div>
+    <div class="contact">
+      Gurugram, India &middot; +91 93114 71700<br>
+      <a href="mailto:gillharshit710@gmail.com">gillharshit710@gmail.com</a><br>
+      <a href="https://harshit-gill.github.io/portfolio/">harshit-gill.github.io/portfolio</a><br>
+      <a href="https://www.linkedin.com/in/harshit-gill/">linkedin.com/in/harshit-gill</a> &middot; <a href="https://github.com/Harshit-Gill">github.com/Harshit-Gill</a>
+    </div>
+  </header>
+
+  <h2>Education</h2>
+  <div class="edu">
+    <div class="row"><span><b>B.Tech, Artificial Intelligence &amp; Machine Learning</b> — The NorthCap University, Gurugram</span><span class="right">2025 – 2029 (expected)</span></div>
+    <div class="muted">CGPA: 7.14 / 10 &middot; Coursework: Machine Learning, Data Structures &amp; Algorithms, Object-Oriented Programming (Java), Programming in C</div>
+  </div>
+  <div class="row edu"><span><b>Class XII</b> — MR Bharti Model Sr Sec School, Mundka, Delhi &middot; 75.6%</span><span class="right">2025</span></div>
+  <div class="row edu"><span><b>Class X</b> — CCA School, Sector 4, Gurugram &middot; 90.8%</span><span class="right">2023</span></div>
+
+  <h2>Technical Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>Python, Java, C, C++</dd>
+    <dt>Machine Learning</dt><dd>scikit-learn — linear and logistic regression, KNN, random forest, gradient boosting, Isolation Forest (anomaly detection)</dd>
+    <dt>ML Practice</dt><dd>Feature engineering, categorical encoding (one-hot, target), scaling, cross-validation, hyperparameter tuning, model evaluation (RMSE, R², precision, recall, F1), avoiding data leakage, scikit-learn pipelines</dd>
+    <dt>Deep Learning</dt><dd>PyTorch, torchvision, CNNs, data augmentation, Grad-CAM</dd>
+    <dt>Data &amp; Visualization</dt><dd>NumPy, pandas, Matplotlib, Seaborn, Plotly</dd>
+    <dt>Deployment &amp; Tools</dt><dd>FastAPI, REST APIs, Streamlit, Render, GitHub Pages, HTML/CSS/JavaScript (basics), Git, GitHub, Jupyter</dd>
+  </dl>
+
+  <h2>Projects</h2>
+  <div class="project">
+    <div class="row"><span><span class="p-title">MPLADS Fraud &amp; Anomaly Detection (Smart India Hackathon, SIH26102)</span> <span class="p-stack">— scikit-learn, FastAPI, Render, GitHub Pages</span></span>
+      <span class="p-links"><a href="https://github.com/Harshit-Gill/mplads-fraud-api">GitHub</a> &middot; <a href="https://harshit-gill.github.io/mplads-fraud-api/">Live</a></span></div>
+    <ul>
+      <li>Built an unsupervised detector for irregular MP Local Area Development Scheme spending, combining 4 audit rules with an Isolation Forest over 11 engineered vendor and spending features. No labels were used to build it.</li>
+      <li>Found that the round-number-invoice rule was flagging honest bills more often than fraudulent ones (7% precision vs. an 11.6% base rate). Demoting it to a risk-score signal raised hold-out precision from <b class="num">20% to 47%</b> and cut flagged works from 46% to 13%.</li>
+      <li>Deployed a FastAPI scoring API on Render and an auditor dashboard that scores 8,658 works with explainable 0–100 risk scores.</li>
+    </ul>
+  </div>
+  <div class="project">
+    <div class="row"><span><span class="p-title">Bengaluru House Price Predictor</span> <span class="p-stack">— scikit-learn, FastAPI, Render, GitHub Pages</span></span>
+      <span class="p-links"><a href="https://github.com/Harshit-Gill/bangalore_house_price_predict_project">GitHub</a> &middot; <a href="https://harshit-gill.github.io/website/">Live</a></span></div>
+    <ul>
+      <li>Built a gradient boosting model that predicts house prices across 28 Bengaluru localities, reaching <b class="num">R² 0.81</b> and cutting test RMSE by 56% against a mean-price baseline (₹63.3L to ₹27.7L).</li>
+      <li>Found that locality was encoded by listing frequency rather than price level, which ranked cheaper areas above premium ones. Fixing it raised R² from 0.50 to 0.81. Chose the model by 5-fold cross-validation, comparing linear regression, KNN and gradient boosting.</li>
+      <li>Served the model as a single scikit-learn pipeline through a FastAPI REST API on Render with input validation, behind a GitHub Pages frontend that shows live estimates and a model-evaluation dashboard.</li>
+    </ul>
+  </div>
+  <div class="project">
+    <div class="row"><span><span class="p-title">Tomato Leaf Disease Classifier</span> <span class="p-stack">— PyTorch, Grad-CAM, Streamlit</span></span>
+      <span class="p-links"><a href="https://github.com/Harshit-Gill/plant-disease-cnn">GitHub</a> &middot; <a href="https://gill-tomato-leaf-disease.streamlit.app">Live</a></span></div>
+    <ul>
+      <li>Built a 95K-parameter CNN from scratch that reaches <b class="num">96.0% test accuracy</b> (macro F1 0.955) across 10 tomato disease classes on 16K PlantVillage images. The 390 KB model runs in real time on a CPU.</li>
+      <li>Used Grad-CAM to inspect errors and found that diseased leaves predicted as healthy came from attention drifting to the background. Documented the gap between lab and field images.</li>
+      <li>Deployed a Streamlit web app that shows top-3 predictions with confidence scores and a Grad-CAM heatmap for each uploaded photo.</li>
+    </ul>
+  </div>
+
+  <h2>Achievements</h2>
+  <ul>
+    <li>Smart India Hackathon: cleared the internal college round with an MPLADS fraud detection solution (problem statement SIH26102, MoSPI).</li>
+  </ul>
+</div>
+</body>
+</html>
